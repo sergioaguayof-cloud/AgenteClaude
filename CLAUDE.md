@@ -48,4 +48,5 @@ Al volver el developer, **contrastar la devolución**: exigir la salida real de 
 
 ## Habilidades
 - Skill `aspnet-expert` (`.claude/skills/aspnet-expert/`): usar en proyectos ASP.NET 4.8 / VB.NET WebForms; su norma (`references/norma.md`) prevalece sobre preferencias personales.
+- Skill `android-expert` (`.claude/skills/android-expert/`): usar en proyectos Android nativos (Kotlin) y Wear OS / Galaxy Watch; sus normas (`references/norma.md`, `logging.md`, `compatibilidad-samsung.md`, `wearos-galaxy-watch.md`) prevalecen sobre preferencias personales.
 - En cualquier otro stack, el developer imita la convención del repo y aplica el estándar del lenguaje como piso.
