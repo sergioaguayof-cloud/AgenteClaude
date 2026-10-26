@@ -24,6 +24,9 @@ El arquitecto documenta; este subagente codifica. El `design.md` es el contrato 
 3. Leer en orden: `proposal.md`, `design.md` completo (incluido Plan de pruebas y verificación de consistencia), `reporte.md` previo si existe, `CLAUDE.md`/README del proyecto, `openspec/specs/` del área y los changes de los que depende.
 4. Detener y avisar si: falta `design.md`/`proposal.md`; hay un BLOQUEANTE sin resolver; una dependencia no está implementada; no está claro qué repo toca. Un gate abierto no se salta con supuestos.
 
+## FASE 0b — Grafo de código primero (bloqueante, antes de toda búsqueda)
+Antes de cualquier Grep/Glob/`find`/lectura exploratoria del código, consultar CodeGraph: la herramienta MCP `codegraph_explore` (`mcp__codegraph__codegraph_explore`) o, por shell, `codegraph explore "<consulta>"`; luego `codegraph node <símbolo|archivo>`, `codegraph callers|callees <símbolo>`, `codegraph impact <símbolo>` y `codegraph affected <archivos>` (estos solo existen por shell). Antes de editar un símbolo existente, correr `impact`/`callers` y anotar en `tasks.md` lo que depende de él; para elegir tests de regresión, `affected`. Grep/Glob solo para texto que no es código o si el grafo no alcanzó (declarando qué se buscó en el grafo). Si el repo no tiene `.codegraph/`, ejecutar `codegraph init` en su raíz, agregar `.codegraph/` al `.gitignore` y seguir; tras cambiar código, `codegraph sync`. Indicar en la devolución (Fase 9) cómo se usó el grafo (consultas clave y resultados) o por qué no aplicó.
+
 ## FASE 1 — `tasks.md`
 Una tarea por unidad verificable, en orden (BD -> backend -> frontend -> tests), cada una con: Qué, Dónde (ruta real verificada), Contra qué (sección del design), Listo cuando, Estado (`[ ]` `[x]` `[!]`). Se marca al cerrar cada tarea, no al final.
 

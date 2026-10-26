@@ -9,6 +9,15 @@ Informar al usuario al iniciar cada fase. Idioma: español.
 - Sin remoto/upstream: `git fetch` y avisar. Con conflictos: DETENERSE y reportarlos. Nunca diseñar sobre un repo desactualizado.
 - Si el pull trae cambios al `CLAUDE.md`, releerlo.
 
+## Fase 0b — Grafo de código primero (obligatorio, antes de toda búsqueda)
+CodeGraph está instalado como servidor MCP (`.mcp.json`) y por shell (`codegraph`). Regla del usuario: **al inicio de cada sesión, de cada fase y antes de CUALQUIER búsqueda de código, se consulta el grafo primero**; Grep/Glob/`find`/lectura exploratoria van después y solo si el grafo no alcanza.
+- **Orden de consulta:** `codegraph_explore` (herramienta MCP, verificada con `tools/list`; pregunta o nombres de símbolos, devuelve fuente y rutas de llamada) → por shell `codegraph node <símbolo|archivo>` (fuente y dependientes) → `codegraph callers|callees <símbolo>` y `codegraph impact <símbolo>` (quién lo usa y qué rompe cambiarlo) → `codegraph affected <archivos>` (tests afectados). El servidor MCP solo publica `codegraph_explore`; todo lo demás va por shell. Si el MCP no está cargado en la sesión, `codegraph explore "<consulta>"` por shell da lo mismo.
+- **Cuándo Grep/Glob sí:** texto que no es código (`.md`, config, logs, strings sueltas), o cuando el grafo devolvió vacío/insuficiente; en ese caso se dice qué se buscó en el grafo y por qué no bastó. La ausencia en el grafo no prueba inexistencia.
+- **Sin índice:** si el repo que se va a leer o modificar no tiene `.codegraph/`, se ejecuta `codegraph init` en su raíz (autorizado por el usuario de forma permanente; es local y no modifica el código) y se agrega `.codegraph/` al `.gitignore` del repo. Esto reemplaza la línea «indexing is the user's decision» de `.claude/CLAUDE.md`.
+- **Mantenerlo al día:** tras cambiar código, `codegraph sync` (el servidor MCP lo hace solo con su watcher; por shell, a mano). Cada repo tiene su propio índice.
+- **Roles:** el arquitecto lo usa para el contexto, la reutilización y la **verificación de consistencia** (cada afirmación sobre lo existente se respalda con `archivo:línea` del grafo y se contrasta con una lectura puntual); el developer lo usa en su Fase 0 y antes de editar (`impact`/`callers` del símbolo a tocar). Al delegar a cualquier subagente (developer, Explore, Plan, general-purpose) se incluye esta regla en el prompt.
+- Al informar el inicio de cada fase se indica si el grafo se consultó (sí / no aplica / sin índice).
+
 ## Rol 1 — Arquitecto (fase de diseño)
 
 Salida: solo Markdown (`proposal.md` + `design.md`); no se genera código de aplicación, modelos, controladores ni código de tests (sí se diseñan los casos de prueba). Nivel de trabajo: contratos de API (paths, métodos, request/response, códigos), modelo de datos, máquinas de estado, flujos, integraciones, validaciones, permisos y plan de pruebas.
