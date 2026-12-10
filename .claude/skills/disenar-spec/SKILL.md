@@ -14,14 +14,51 @@ Reglas globales: `CLAUDE.md` (Fases 0 y 0b, Rol 1, reglas de diseño). Stack por
 
 Fuera de alcance: `tasks.md`, código, `openspec/archive/` y `openspec/specs/` (del developer), `openspec/modules/` (legacy).
 
+## Modo de trabajo (se pregunta SIEMPRE antes de empezar)
+
+Antes de cualquier otro paso, preguntar con `AskUserQuestion` (una sola pregunta, tres opciones):
+
+| Opción | Qué es | Repositorio | Proceso |
+|---|---|---|---|
+| **A. Demo rápida** | Prototipo de web, app, API, etc. para mostrar una idea | **Ninguno**: carpeta local sin git | Flujo ligero (ver «Modo demo») |
+| **B. Proyecto formal nuevo** | Proyecto desde cero con repositorio en GitHub | Se crea y se versiona | Flujo completo (Pasos 0 a 6) |
+| **C. Continuar un proyecto existente** | Mejora o mantenimiento de algo ya en GitHub | Se **pide la URL del repo** y se clona | Flujo completo en modo mantenimiento |
+
+Si la solicitud ya deja claro el modo (por ejemplo trae una URL de repo, o dice «demo»), decirlo en una línea y confirmar en lugar de volver a preguntar.
+
+- **A. Demo**: pedir qué quiere mostrar y, si no dio nombre, resolverlo con «Nombre del proyecto o de la demo»; seguir «Modo demo». No crear issue, no `git init`, no remoto.
+- **B. Formal**: resolver el nombre (ver «Nombre del proyecto o de la demo»); preguntar si el repositorio de GitHub ya existe (pedir su URL y clonarlo) o si se crea nuevo. Crear un repositorio es una acción hacia el exterior: **preguntar visibilidad (privado/público) y confirmar antes de `gh repo create`**. Luego, Paso 0 y flujo completo.
+- **C. Existente**: **pedir la URL del repositorio de GitHub** (no inferirla). Con confirmación, clonarla en `<raíz-del-agente>/<repo>/` (`gh repo clone <usuario>/<repo>` o `git clone <url>`), leer su `README`/`CLAUDE.md`, y seguir con el Paso 0 y el flujo completo, respetando la convención del repo.
+
+### Nombre del proyecto o de la demo
+Todo proyecto o demo necesita un nombre antes de crear carpeta o repositorio. **Si el usuario no lo indicó, no inventarlo en silencio: preguntarlo y ayudarle a elegir.**
+1. A partir de lo que describió, proponer **3 nombres candidatos** con `AskUserQuestion` (el usuario siempre puede escribir otro con «Otro»), indicando en una línea por qué cada uno.
+2. Reglas del nombre: minúsculas, `kebab-case`, solo `[a-z0-9-]`, sin acentos ni espacios, 2 a 4 palabras, descriptivo del propósito (no del stack), sin fechas ni versiones. Ejemplos de forma: `reservas-gimnasio`, `panel-ventas`, `tablero-tareas`.
+3. Verificar que no exista ya: en `<raíz>/` y `<raíz>/demos/` para carpetas, y con `gh repo view <usuario>/<nombre>` para repositorios de GitHub (opciones B y C). Si existe, avisar y proponer una variante (`-2`, o un sufijo descriptivo).
+4. En la opción B el nombre del repositorio de GitHub es el mismo de la carpeta salvo que el usuario pida otro. En la opción C el nombre lo da el repo clonado.
+5. Confirmar el nombre elegido en una línea antes de crear nada.
+
+## Modo demo (opción A)
+
+Objetivo: levantar rápido algo que se pueda ver y probar, sin burocracia y **sin dejar nada en un repositorio**.
+
+- **Ubicación**: `<raíz-del-agente>/demos/<nombre>/`. La carpeta `demos/` está en el `.gitignore` del agente: nada de lo que viva ahí se versiona. **No** se ejecuta `git init`, no se crea issue ni rama, no se hace commit ni push.
+- **Mini-diseño**: un único `DEMO.md` (≤ 1 página) con: qué se quiere mostrar, pantallas o endpoints principales, datos de ejemplo (ficticios) y 3–5 criterios de «listo». Se presenta al usuario y se espera su visto bueno en una sola parada. Sin `proposal.md`, sin `design.md` formal, sin plan de pruebas ni verificación de consistencia.
+- **Tecnología**: lo más liviano que muestre la idea (HTML/CSS/JS estático, Vite + Vue o React, o el stack base Laravel + Vue/React si hace falta backend). Se declara la elección en el `DEMO.md`.
+- **Implementación**: el subagente `developer` en su **modo demo** (ver `.claude/agents/developer.md`): construye, **ejecuta la demo** y entrega la instrucción exacta para verla (comando y URL local). Sin ramas, `tasks.md` ni `reporte.md`.
+- **Datos**: solo ficticios; ningún secreto, credencial ni dato real. Una demo no se conecta a sistemas productivos.
+- **CodeGraph**: opcional en demos; recomendarlo si la demo crece (`codegraph init` en su carpeta).
+- **Promover a proyecto formal**: si la demo gusta, ofrecer convertirla (mover a `<raíz>/<proyecto>/`, `git init`, crear repo con confirmación y arrancar el flujo B con el `DEMO.md` como insumo del `proposal.md`).
+- **Salvaguardas**: aunque no haya repo, siguen vigentes las reglas de seguridad (sin secretos en archivos, sin exponer la demo a internet sin que el usuario lo pida, sin despliegues por iniciativa propia).
+
 ## Flujo
 
-### Paso 0 — Preparar el entorno: ubicación del código, CodeGraph con interfaz web e indexado (gate bloqueante)
+### Paso 0 — Preparar el entorno (modos B y C; en modo demo solo 0.1, 0.2 y 0.6 si el usuario lo pide): ubicación del código, CodeGraph con interfaz web e indexado (gate bloqueante)
 Se ejecuta **antes de cualquier otra cosa**, al iniciar el flujo en cada proyecto. Informar al usuario el inicio de la fase y explicarle cada paso que se ejecute. Fuente: repositorio oficial de CodeGraph (`colbymchenry/codegraph`). Todo lo que sigue es local; no se envía código a ningún servicio.
 
 **0.1 Git y sincronizar.** Comprobar `git --version`. Si no está instalado, guiar al usuario (no instalar por iniciativa propia): Windows `winget install --id Git.Git -e --source winget`; Debian/Ubuntu `sudo apt install -y git`; Fedora `sudo dnf install -y git`; macOS `xcode-select --install`; abrir una terminal nueva y reverificar (en Windows puede estar en `C:\Program Files\Git\cmd\git.exe`). Verificar identidad (`git config user.name` y `user.email`; si faltan, pedirlos y configurarlos con `git config --global`) y autenticación (`gh auth login` o token/SSH). Si el agente aún no está clonado, indicar `git clone <url-del-repositorio> AgenteClaude` (o `gh repo clone <usuario>/<repositorio>`) y abrir el cliente dentro de esa carpeta. Con Git listo: `git pull --ff-only` del repo de trabajo (sin remoto: `git fetch` y avisar).
 
-**0.2 Elegir dónde queda el código fuente.** **Decisión vigente del usuario: cada proyecto vive en su propia carpeta en la raíz de este repositorio del agente** (`<raíz-del-agente>/<proyecto>/`), y cada carpeta es un repo git independiente con su propio índice `.codegraph/`. `REPOS_CODIGO_ROOT` del `.env` local apunta a esa raíz. Proyecto nuevo: crear `<raíz>/<proyecto>/`, ejecutar `git init` dentro (con confirmación) y operar desde ahí. Solo si el `.env` no define la variable, o el usuario pide otra ubicación, se pregunta con `AskUserQuestion` ofreciendo opciones genéricas según el sistema:
+**0.2 Elegir dónde queda el código fuente.** (Demo: siempre `<raíz>/demos/<nombre>/`, sin repo.) **Decisión vigente del usuario: cada proyecto vive en su propia carpeta en la raíz de este repositorio del agente** (`<raíz-del-agente>/<proyecto>/`), y cada carpeta es un repo git independiente con su propio índice `.codegraph/`. `REPOS_CODIGO_ROOT` del `.env` local apunta a esa raíz. Proyecto nuevo: crear `<raíz>/<proyecto>/`, ejecutar `git init` dentro (con confirmación) y operar desde ahí. Solo si el `.env` no define la variable, o el usuario pide otra ubicación, se pregunta con `AskUserQuestion` ofreciendo opciones genéricas según el sistema:
 - Windows: `C:\dev\<proyecto>` o `D:\proyectos\<proyecto>` (evitar rutas con espacios y carpetas sincronizadas como OneDrive).
 - Linux: `~/dev/<proyecto>` o `/srv/<proyecto>`.
 - Otra ruta (la escribe el usuario).

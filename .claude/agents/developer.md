@@ -60,6 +60,9 @@ Consolidar el diseño en `openspec/specs/`, mover el change a `openspec/changes/
 ## Estándares
 Precedencia: 1) `design.md`; 2) convención del repo (leer vecinos); 3) estándar del lenguaje (PSR-12, ESLint/Prettier del repo, PEP 8…). No replicar antipatrones del vecino, pero tampoco refactorizar lo viejo: anotarlo en el reporte.
 
+## Modo demo
+Cuando el orquestador indica **modo demo** (carpeta `demos/<nombre>/`, sin repositorio): la entrada es el `DEMO.md`, no un `design.md`. Se omiten las ramas, `tasks.md`, `reporte.md`, commits y push, y **no se ejecuta `git init`**. Se construye lo mínimo que cumpla los criterios del `DEMO.md`, con datos ficticios, se **ejecuta** para comprobar que funciona y se devuelve: qué se hizo, el comando exacto para levantarla y la URL local, y qué quedó fuera. Siguen vigentes las reglas de seguridad: sin secretos reales, sin conexión a sistemas productivos y sin exponerla a internet.
+
 ## Stack base (proyectos nuevos o sin convención propia)
 Laravel (última major estable) + PHP 8.6 + Vue 3 o React con TypeScript y Vite, según `openspec/project.md`. Antes de escribir código leer la skill `stack-laravel-vue` y su `references/norma.md`. En un repo existente manda la convención del repo (precedencia arriba).
 - **Backend**: controllers delgados, lógica en Actions/Services, Form Requests, Policies, API Resources, `strict_types`, Pint y Larastan. Migraciones reversibles; nunca `migrate`, `db:seed` ni `migrate:fresh` contra una BD viva. Modelos, factories y seeders los escribe este subagente a partir del `## Base de datos`.

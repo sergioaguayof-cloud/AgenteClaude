@@ -79,6 +79,8 @@ El agente principal es el **orquestador**: dueño de las reglas y de todas las s
 
 **Modos**: *proyecto desde cero* (el primer change `<funcionalidad>_0001` es el setup: estructura, stack con versiones resueltas, CI, auth base, migraciones iniciales; se registra en `openspec/project.md`) y *mantenimiento* (mejora o incidente sobre código existente; manda la convención del repo). Nada se codifica sin pasar por el diseño, ni siquiera un fix de una línea.
 
+**Antes de empezar, el orquestador pregunta siempre el modo de trabajo** (detalle en `/disenar-spec`): **A. demo rápida** sin repositorio (carpeta local `demos/<nombre>/`, ignorada por git, mini-diseño `DEMO.md`), **B. proyecto formal nuevo** con repositorio en GitHub (se pregunta visibilidad y se confirma antes de crearlo), o **C. continuar un proyecto existente** (se pide la URL del repositorio de GitHub). Si no se da nombre al proyecto o demo, se pregunta y se proponen candidatos en `kebab-case`. Las demos no se versionan ni usan issue; las reglas de seguridad aplican igual.
+
 **Stack base por defecto** (proyecto nuevo, salvo decisión distinta del usuario, que se registra): Laravel en su última major estable, PHP 8.6, frontend Vue 3 o React con TypeScript y Vite. Las versiones exactas se resuelven con el gestor de paquetes al ejecutar el setup, no de memoria.
 
 **Esta configuración es genérica**: no contiene sistemas, direcciones, credenciales, usuarios ni rutas reales de ningún proyecto. Esos datos van solo al `.env` local (ignorado por git, plantilla en `.env.example`) o a la documentación de cada proyecto, nunca a este repositorio. Las lecciones de cada proyecto se registran en `lecciones/LECCIONES.md`.

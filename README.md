@@ -241,6 +241,20 @@ Límites a tener en cuenta:
 
 ## 6. Tu primer proyecto, paso a paso
 
+### 6.1 Elegir el modo de trabajo
+Lo primero que hace el agente es preguntarte qué quieres hacer:
+
+| Opción | Cuándo | Qué pasa |
+|---|---|---|
+| **A. Demo rápida** | Quieres mostrar una idea (web, app, API) en poco tiempo | Se crea `demos/<nombre>/` **sin git ni repositorio**; escribe un `DEMO.md` de una página, tú lo apruebas y el developer lo construye y lo ejecuta. La carpeta `demos/` está ignorada por git |
+| **B. Proyecto formal nuevo** | Proyecto real que quieres mantener | Se crea (o clona) el repositorio de GitHub — te pregunta visibilidad y confirma antes de crearlo — y sigue el flujo completo de diseño |
+| **C. Continuar un proyecto existente** | Ya existe en GitHub | Te pide la **URL del repositorio**, lo clona dentro del agente y sigue el flujo completo en modo mantenimiento |
+
+**El nombre:** si no lo indicas, el agente te propone tres candidatos en `kebab-case` (por ejemplo `reservas-gimnasio`), comprueba que no exista ya la carpeta ni el repositorio y te pide confirmarlo antes de crear nada.
+
+Una demo que gusta se puede **promover** a proyecto formal: el agente la mueve, crea el repositorio (con tu confirmación) y usa el `DEMO.md` como punto de partida. Las demos usan solo datos ficticios y no se conectan a sistemas reales.
+
+
 Ejemplo con un proyecto llamado `reservas`. Escribe estas instrucciones tal cual en el chat.
 
 1. **Diseñar.** `/disenar-spec Quiero un sistema de reservas para un gimnasio` (en VS Code, pega la misma frase si no aparece el comando).

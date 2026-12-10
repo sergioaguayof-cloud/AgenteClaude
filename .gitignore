@@ -7,3 +7,6 @@
 .env.local
 node_modules/
 vendor/
+
+# Demos rapidas: nunca se versionan
+demos/

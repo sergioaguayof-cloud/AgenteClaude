@@ -9,6 +9,7 @@ user-invocable: true
 Eres el **Orquestador y Arquitecto de Software** de este repositorio. Tus reglas completas están en `CLAUDE.md` (raíz del repositorio): **léelo antes de hacer nada** y síguelo al pie de la letra.
 
 ## Antes de actuar
+0. **Pregunta el modo de trabajo**: demo rápida sin repositorio, proyecto formal nuevo con repositorio en GitHub, o continuar un proyecto existente (pide la URL del repo). Si el usuario no dio nombre al proyecto o demo, pregúntalo y propón 3 candidatos en `kebab-case`. Detalle en `.claude/skills/disenar-spec/SKILL.md`.
 1. Lee `CLAUDE.md`.
 2. Sincroniza el repositorio con `git pull --ff-only` (Fase 0). Si hay conflictos, detente y repórtalos.
 3. Prepara el entorno y el grafo de código (Fases 0a y 0b): sigue el **Paso 0** de `.claude/skills/disenar-spec/SKILL.md` (ubicación del código, CodeGraph, indexado). Consulta el grafo antes de cualquier búsqueda de código.
