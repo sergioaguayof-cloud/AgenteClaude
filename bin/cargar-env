@@ -1,0 +1,31 @@
+# Carga del .env de la raiz del agente SOLO las variables pedidas, en la shell actual:
+#
+#   . bin/cargar-env NOMBRE_VARIABLE
+#
+# Evita `set -a; . ./.env`, que exportaria el .env entero a cada proceso hijo.
+# No imprime valores. Si la variable ya esta en el entorno, no la pisa.
+
+_cargar_env() {
+  local env nombre valor error=0
+  env="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/.env"
+  [ -f "$env" ] || { echo "cargar-env: no existe $env" >&2; return 1; }
+  [ "$#" -gt 0 ] || { echo "cargar-env: indicar que variables cargar" >&2; return 1; }
+  for nombre in "$@"; do
+    case "$nombre" in
+      *[!A-Za-z0-9_]*|"") echo "cargar-env: nombre invalido: $nombre" >&2; error=1; continue ;;
+    esac
+    [ -n "${!nombre:-}" ] && continue
+    valor="$(grep -E "^${nombre}=" "$env" | tail -n1)"
+    [ -n "$valor" ] || { echo "cargar-env: falta $nombre en $env" >&2; error=1; continue; }
+    valor="${valor#*=}"
+    valor="${valor%"${valor##*[![:space:]]}"}"
+    case "$valor" in
+      \"*\") valor="${valor#\"}"; valor="${valor%\"}" ;;
+      \'*\') valor="${valor#\'}"; valor="${valor%\'}" ;;
+    esac
+    export "$nombre=$valor"
+  done
+  return "$error"
+}
+_cargar_env "$@"
+eval "unset -f _cargar_env; return $?"

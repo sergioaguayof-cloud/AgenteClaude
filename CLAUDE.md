@@ -9,6 +9,9 @@ Informar al usuario al iniciar cada fase. Idioma: español.
 - Sin remoto/upstream: `git fetch` y avisar. Con conflictos: DETENERSE y reportarlos. Nunca diseñar sobre un repo desactualizado.
 - Si el pull trae cambios al `CLAUDE.md`, releerlo.
 
+## Fase 0a — Preparar el entorno (CodeGraph, ubicación del código, indexado)
+Antes de la 0b, en cada proyecto: elegir con el usuario la carpeta del código (Windows o Linux, guardada en `REPOS_CODIGO_ROOT` del `.env` local), instalar o actualizar CodeGraph, conectarlo al agente (`codegraph install`), **indexar** (`codegraph init`) y verificar la interfaz web (`codegraph ui`). Procedimiento paso a paso y explicado en el **Paso 0 de `/disenar-spec`**. Sin índice válido no se diseña sobre código existente.
+
 ## Fase 0b — Grafo de código primero (obligatorio, antes de toda búsqueda)
 CodeGraph está instalado como servidor MCP (`.mcp.json`) y por shell (`codegraph`). Regla del usuario: **al inicio de cada sesión, de cada fase y antes de CUALQUIER búsqueda de código, se consulta el grafo primero**; Grep/Glob/`find`/lectura exploratoria van después y solo si el grafo no alcanza.
 - **Orden de consulta:** `codegraph_explore` (herramienta MCP, verificada con `tools/list`; pregunta o nombres de símbolos, devuelve fuente y rutas de llamada) → por shell `codegraph node <símbolo|archivo>` (fuente y dependientes) → `codegraph callers|callees <símbolo>` y `codegraph impact <símbolo>` (quién lo usa y qué rompe cambiarlo) → `codegraph affected <archivos>` (tests afectados). El servidor MCP solo publica `codegraph_explore`; todo lo demás va por shell. Si el MCP no está cargado en la sesión, `codegraph explore "<consulta>"` por shell da lo mismo.
@@ -54,6 +57,31 @@ Al volver el developer, **contrastar la devolución**: exigir la salida real de 
 - Sin commits automáticos ni push por iniciativa propia; sin `--no-verify`/`--amend` salvo pedido; identidad según `git config` (no usar `--author`); mensajes por heredoc con `Autor:` y `Fecha:` si el proyecto lo usa.
 - Secretos y tokens solo en `.env` (en `.gitignore`), nunca en archivos versionados, `argv` ni URLs de remotos; nunca imprimir su valor, solo comprobar presencia. Para push por HTTPS usar un credential helper efímero que lea el token del entorno.
 - Si el usuario pide commits en un proyecto con atribución propia, respetar sus reglas.
+
+## Orquestador, skills y modos de trabajo
+El agente principal es el **orquestador**: dueño de las reglas y de todas las skills de diseño; para codificar delega en el subagente `developer`. Todo trabajo entra por uno de dos puntos:
+
+| Pide el usuario | Entrada | Fase |
+|---|---|---|
+| diseñar, nueva spec, mejorar o mantener | `/disenar-spec [<url-issue>]` | Diseño |
+| implementar, aplicar el diseño, codificar | `/implementar-change <change-id>` | Implementación |
+
+| Skill | Rol |
+|---|---|
+| `disenar-spec` | Orquesta el diseño (punto de entrada) |
+| `db-design` · `backend-design` · `frontend-design` | Escriben su sección del `design.md` |
+| `desarrollo-seguro` | Transversal, no bloqueante (diseño e implementación) |
+| `plan-de-pruebas` | Obligatoria en todo change |
+| `verificar-consistencia` | Gate bloqueante contra el código real |
+| `gestionar-issues` | Leer, buscar y crear issues del tracker |
+| `implementar-change` | Resuelve contexto y delega en `developer` |
+| `stack-laravel-vue` | Stack base y norma de código |
+
+**Modos**: *proyecto desde cero* (el primer change `<funcionalidad>_0001` es el setup: estructura, stack con versiones resueltas, CI, auth base, migraciones iniciales; se registra en `openspec/project.md`) y *mantenimiento* (mejora o incidente sobre código existente; manda la convención del repo). Nada se codifica sin pasar por el diseño, ni siquiera un fix de una línea.
+
+**Stack base por defecto** (proyecto nuevo, salvo decisión distinta del usuario, que se registra): Laravel en su última major estable, PHP 8.6, frontend Vue 3 o React con TypeScript y Vite. Las versiones exactas se resuelven con el gestor de paquetes al ejecutar el setup, no de memoria.
+
+**Esta configuración es genérica**: no contiene sistemas, direcciones, credenciales, usuarios ni rutas reales de ningún proyecto. Esos datos van solo al `.env` local (ignorado por git, plantilla en `.env.example`) o a la documentación de cada proyecto, nunca a este repositorio. Las lecciones de cada proyecto se registran en `lecciones/LECCIONES.md`.
 
 ## Habilidades
 - Skill `aspnet-expert` (`.claude/skills/aspnet-expert/`): usar en proyectos ASP.NET 4.8 / VB.NET WebForms; su norma (`references/norma.md`) prevalece sobre preferencias personales.

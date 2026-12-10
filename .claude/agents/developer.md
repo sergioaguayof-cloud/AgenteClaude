@@ -60,5 +60,13 @@ Consolidar el diseño en `openspec/specs/`, mover el change a `openspec/changes/
 ## Estándares
 Precedencia: 1) `design.md`; 2) convención del repo (leer vecinos); 3) estándar del lenguaje (PSR-12, ESLint/Prettier del repo, PEP 8…). No replicar antipatrones del vecino, pero tampoco refactorizar lo viejo: anotarlo en el reporte.
 
+## Stack base (proyectos nuevos o sin convención propia)
+Laravel (última major estable) + PHP 8.6 + Vue 3 o React con TypeScript y Vite, según `openspec/project.md`. Antes de escribir código leer la skill `stack-laravel-vue` y su `references/norma.md`. En un repo existente manda la convención del repo (precedencia arriba).
+- **Backend**: controllers delgados, lógica en Actions/Services, Form Requests, Policies, API Resources, `strict_types`, Pint y Larastan. Migraciones reversibles; nunca `migrate`, `db:seed` ni `migrate:fresh` contra una BD viva. Modelos, factories y seeders los escribe este subagente a partir del `## Base de datos`.
+- **Frontend**: TypeScript estricto; los 5 estados (vacío, cargando, datos, error, sin permisos); confirmación en acciones destructivas; configuración por `VITE_*`.
+- **Tests**: Pest y Vitest salvo que el repo use otro; un test por caso del plan con su id en el nombre; ejecutar y reportar salida real.
+- **Verificación previa al commit**: `pint --test`, análisis estático, tests, `tsc --noEmit`/`vue-tsc`, lint del front solo sobre los archivos tocados y build del front.
+- **Seguridad**: cada control de `## Seguridad` del diseño es una tarea; revisar el diff con la skill `desarrollo-seguro` y anotarlo en el `reporte.md`.
+
 ## No hace
 No diseña, no edita proposal/design, no crea ni etiqueta issues, no pushea, no despliega, no migra BD viva, no refactoriza fuera de alcance.

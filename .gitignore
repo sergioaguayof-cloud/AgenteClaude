@@ -1,0 +1,9 @@
+
+# Indice local de CodeGraph
+# Secretos locales: nunca subir
+.codegraph/
+.env
+.env.*.local
+.env.local
+node_modules/
+vendor/
