@@ -44,7 +44,7 @@ Piezas del repositorio:
 |---|---|
 | `CLAUDE.md` | Las reglas del agente (se carga solo en cada sesión) |
 | `.claude/agents/developer.md` | El subagente que implementa |
-| `.claude/skills/` | Las skills: `disenar-spec`, `db-design`, `backend-design`, `frontend-design`, `desarrollo-seguro`, `plan-de-pruebas`, `verificar-consistencia`, `implementar-change`, `gestionar-issues`, `stack-laravel-vue` (+ `aspnet-expert` y `android-expert` para esos stacks) |
+| `.claude/skills/` | Las skills: `disenar-spec`, `db-design`, `backend-design`, `frontend-design`, `desarrollo-seguro`, `plan-de-pruebas`, `verificar-consistencia`, `implementar-change`, `gestionar-issues`, `stack-laravel-vue`, `php-laravel-expert`, `react-expert` (+ `aspnet-expert` y `android-expert` para esos stacks) |
 | `bin/cargar-env` | Carga del `.env` solo las variables que se piden |
 | `.env.example` | Plantilla del `.env` local |
 | `lecciones/LECCIONES.md` | Registro de aprendizajes de cada proyecto |

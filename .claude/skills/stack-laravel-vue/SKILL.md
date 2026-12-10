@@ -22,6 +22,8 @@ Valores por defecto para proyectos **desde cero**. En un repo existente manda la
 
 La versión exacta de cada pieza se **resuelve al ejecutar el change de setup** y se documenta en `openspec/project.md`; ningún diseño la fija de memoria.
 
+Para profundidad en PHP y Laravel (diseño por capas, Eloquent, colas, seguridad, rendimiento y pruebas) usar la skill `php-laravel-expert`; para el frontend en React, la skill `react-expert`.
+
 ## Cuándo se aplica
 - Arquitecto: en el `ch` de setup (`<funcionalidad>_0001`) para decidir y registrar el stack; después, solo para contrastar que el diseño sea implementable con él.
 - Developer: al escribir código; leer primero `references/norma.md`.

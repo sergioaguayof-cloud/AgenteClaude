@@ -76,6 +76,8 @@ El agente principal es el **orquestador**: dueño de las reglas y de todas las s
 | `gestionar-issues` | Leer, buscar y crear issues del tracker |
 | `implementar-change` | Resuelve contexto y delega en `developer` |
 | `stack-laravel-vue` | Stack base y norma de código |
+| `react-expert` | Frontend React + TypeScript nivel experto (implementación): componentes, Effects, estado, accesibilidad, pruebas, integración con Laravel |
+| `php-laravel-expert` | PHP moderno y Laravel nivel experto: diseño, buenas prácticas, seguridad, rendimiento y pruebas |
 
 **Modos**: *proyecto desde cero* (el primer change `<funcionalidad>_0001` es el setup: estructura, stack con versiones resueltas, CI, auth base, migraciones iniciales; se registra en `openspec/project.md`) y *mantenimiento* (mejora o incidente sobre código existente; manda la convención del repo). Nada se codifica sin pasar por el diseño, ni siquiera un fix de una línea.
 
