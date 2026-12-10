@@ -65,6 +65,38 @@ Piezas del repositorio:
 - **Opción A**: una **suscripción de Claude** (con ella inicias sesión en Claude Code).
 - **Opción B**: una cuenta de GitHub con Copilot y, solo si quieres otros modelos, una clave de API del proveedor (DeepSeek u OpenAI).
 
+### 2.1 Instalar VS Code y Claude Code en Windows
+
+Haz esto **una sola vez por equipo**, antes de la sección 3. Usa PowerShell (no hace falta ejecutarlo como administrador).
+
+#### Visual Studio Code
+1. Comprueba si ya lo tienes: `code --version`.
+2. Instálalo con una de estas dos vías:
+   - **Con winget (recomendado):**
+     ```powershell
+     winget install --id Microsoft.VisualStudioCode -e
+     ```
+     Por defecto instala la versión de **usuario**, que no pide permisos de administrador y se actualiza sola.
+   - **Manual:** descarga el instalador desde <https://code.visualstudio.com/download> y ábrelo. En el asistente deja marcadas las opciones *Añadir al PATH* y *Registrar Code como editor de archivos compatibles*.
+3. Cierra y abre una terminal nueva, y verifica con `code --version`.
+4. Abre VS Code. Para la **Opción B** (Copilot), instala desde el panel de extensiones (`Ctrl+Shift+X`) **GitHub Copilot** y **GitHub Copilot Chat**, y entra con tu cuenta de GitHub.
+
+#### Git para Windows
+Instálalo primero si no lo tienes (ver Paso 0 de la sección 3). Es necesario para clonar el agente, y Claude Code en Windows lo aprovecha para usar la herramienta Bash; sin Git usa PowerShell, con menos compatibilidad.
+
+#### Claude Code
+1. Comprueba si ya lo tienes: `claude --version`.
+2. Instálalo con el instalador oficial nativo, desde PowerShell:
+   ```powershell
+   irm https://claude.ai/install.ps1 | iex
+   ```
+   *Alternativa:* `winget install Anthropic.ClaudeCode` (con winget las actualizaciones son manuales: repite el comando para actualizar).
+3. **Cierra y abre una terminal nueva** y verifica: `claude --version`. Si Windows dice que no reconoce `claude`, añade al PATH de usuario la carpeta que mostró el instalador y abre otra terminal; si dudas, ejecuta `claude doctor` para diagnosticar.
+4. Primer inicio: entra a la carpeta del agente y ejecuta `claude`. Se abre el navegador para **iniciar sesión con tu cuenta de suscripción de Claude**; al terminar, vuelves a la terminal ya autenticado.
+5. *(Opcional)* Claude Code también se puede usar dentro de VS Code: abre la terminal integrada (`` Ctrl+` ``) en la carpeta del agente y ejecuta `claude`, o instala su extensión oficial desde el panel de extensiones.
+
+Referencias oficiales: <https://code.visualstudio.com/docs/setup/windows> y <https://code.claude.com/docs/en/setup>. Los comandos de instalación pueden cambiar; ante un error, manda la documentación oficial.
+
 ---
 
 ## 3. Instalación desde cero (común a las dos opciones)
